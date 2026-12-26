@@ -3,6 +3,31 @@ import { useState } from 'react';
 import words from '../data/words.json';
 
 const GROUPS = {
+  'ch': [['ch'], 'ch нь /tʃ/ (chair), /k/ (school) эсвэл /ʃ/ (chef).'],
+  'th': [['th'], 'th нь /ð/ (this) эсвэл /θ/ (thin). Хэлний үзүүрээ шүдний завсар тавь.'],
+  'sh, wh': [['sh', 'wh'], 'sh нь /ʃ/ (ship). wh нь ихэвчлэн /w/ (whale).'],
+  'au, aw': [['au', 'aw'], 'au, aw нь /ɔː/ (saw, autumn).'],
+  'ue, er': [['ue', 'er', 'u'], 'ue нь /uː/, /juː/ (glue, rescue). er нь /ɜːr/ (fern).'],
+  'igh': [['igh'], 'igh нь /aɪ/ (light). gh дуугарахгүй.'],
+  'dge, tch': [['dge', 'tch'], 'dge нь /dʒ/ (bridge), tch нь /tʃ/ (match).'],
+  'silent letters': [['k', 'w', 'c'], 'Зарим үсэг дуугарахгүй: knee, write, who, muscle.'],
+  'ph': [['ph'], 'ph нь /f/ (phone).'],
+  'p': [['p'], 'p нь /p/ (pen). Амнаас амьсгал хүчтэй гарна.'],
+  'tion, sion, cian': [['tion', 'sion', 'cian'], 'tion, cian нь /ʃən/ (station, musician). sion нь ихэвчлэн /ʒən/ (vision).'],
+  'ough, augh': [['ough', 'augh', 'eigh'], 'ough, augh олон янзаар дуудагддаг тул үг бүрийг сонсож тогтоо.'],
+  'eigh': [['eigh'], 'eigh нь ихэвчлэн /eɪ/ (eight). height, sleight үгэнд /aɪ/.'],
+  'gh': [['gh'], 'Үгийн эхэнд gh нь /ɡ/ (ghost).'],
+  'ar': [['ar'], 'ar нь /ɑːr/ (car).'],
+  'er, ir, ur': [['er', 'ir', 'ur'], 'er, ir, ur гурав ижил /ɜːr/ (term, bird, turn).'],
+  'or': [['or'], 'or нь /ɔːr/ (fork).'],
+  'ow /əʊ/': [['ow'], 'ow нь /oʊ/ (snow).'],
+  'ow /aʊ/': [['ow'], 'ow нь /aʊ/ (cow).'],
+  'ew': [['ew'], 'ew нь /uː/ эсвэл /juː/ (blew, few).'],
+  'c, s': [['c', 's'], 'c нь /k/ (cat), /s/ (city), /ʃ/ (ocean) эсвэл /tʃ/ (cello). s нь /s/ (sun).'],
+  '/s/': [['ps', 'sc', 'ss', 'c', 's'], '/s/ авиа s, ss, c, sc, ps гэж бичигдэж болно.'],
+  'x': [['x', 'z'], 'x нь /ks/ (box), /ɡz/ (exam) эсвэл үгийн эхэнд /z/ (xylophone).'],
+  'long a': [['aigh', 'ai', 'ay', 'ei', 'ey', 'ea', 'ae', 'et', 'a'], 'Урт A /eɪ/ (rain, day, cake).'],
+  'long e': [['ea', 'ee', 'ie', 'ei', 'ey', 'eo', 'e', 'y', 'i'], 'Урт E /iː/: инээмсэглэж байгаа мэт уруулаа тэлнэ.'],
   'qu': [['qu'], 'qu ихэвчлэн /kw/ (queen). Зарим үгэнд /k/ (unique).'],
   'ui': [['ui'], 'ui нь /uː/ (fruit), /ɪ/ (built), /aɪ/ (guide) гэсэн авиатай.'],
   'ea': [['ea'], 'ea нь урт /iː/ (seat) эсвэл богино /e/ (bread).'],
@@ -18,7 +43,7 @@ const GROUPS = {
 };
 function Word({ item }) {
   const low = item.w.toLowerCase();
-  const p = GROUPS[item.g][0].find(x => low.includes(x));
+  const p = item.w === 'police' ? 'i' : GROUPS[item.g][0].find(x => low.includes(x));
   if (!p) return item.w;
   const i = low.indexOf(p);
   return <>{item.w.slice(0, i)}<mark>{item.w.slice(i, i + p.length)}</mark>{item.w.slice(i + p.length)}</>;
@@ -36,7 +61,7 @@ function say(text, rate = 0.85) {
 }
 
 const HUES = [340, 25, 45, 95, 150, 175, 195, 215, 245, 270, 295, 5];
-const hue = g => HUES[Object.keys(GROUPS).indexOf(g)];
+const hue = g => HUES[Object.keys(GROUPS).indexOf(g) % HUES.length];
 
 export default function Page() {
   const [group, setGroup] = useState('');
